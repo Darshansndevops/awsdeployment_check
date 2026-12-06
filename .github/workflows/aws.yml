@@ -1,76 +1,42 @@
 
 name: Multi Environment Deployment
 
-run-name: AWS-DEVOPS-${{ github.run_number }}-${{ github.actor }}
-
 on:
   workflow_dispatch:
 
 jobs:
 
   deploy_dev:
-    name: Deploy to DEV
-    runs-on: self-hosted
-    environment: dev
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: DEV Deployment
-        run: |
-          echo "================================"
-          echo "Hello from DEV Environment"
-          echo "Deploying application to DEV"
-          echo "================================"
+    name: Deploy DEV
+    uses: ./.github/workflows/deploy-template.yml
+    with:
+      environment: dev
+      aws_region: ap-south-1
+      application_name: my-application
 
   deploy_qa:
-    name: Deploy to QA
-    runs-on: self-hosted
+    name: Deploy QA
     needs: deploy_dev
-    environment: qa
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: QA Deployment
-        run: |
-          echo "================================"
-          echo "Hello from QA Environment"
-          echo "Deploying application to QA"
-          echo "================================"
+    uses: ./.github/workflows/deploy-template.yml
+    with:
+      environment: qa
+      aws_region: us-east-1
+      application_name: my-application
 
   deploy_stage:
-    name: Deploy to STAGE
-    runs-on: self-hosted
+    name: Deploy STAGE
     needs: deploy_qa
-    environment: stage
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: STAGE Deployment
-        run: |
-          echo "================================"
-          echo "Hello from STAGE Environment"
-          echo "Deploying application to STAGE"
-          echo "================================"
+    uses: ./.github/workflows/deploy-template.yml
+    with:
+      environment: stage
+      aws_region: us-east-2
+      application_name: my-application
 
   deploy_prod:
-    name: Deploy to PROD
-    runs-on: self-hosted
+    name: Deploy PROD
     needs: deploy_stage
-    environment: prod
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: PROD Deployment
-        run: |
-          echo "================================"
-          echo "Hello from PROD Environment"
-          echo "Deploying application to PROD"
-          echo "================================"
+    uses: ./.github/workflows/deploy-template.yml
+    with:
+      environment: prod
+      aws_region: ap-south-1
+      application_name: my-application
