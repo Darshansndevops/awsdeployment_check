@@ -46,8 +46,8 @@ permissions:
 jobs:
   deploy:
     name: Deploy
-    runs-on: ubuntu-latest
-    environment: production
+    runs-on: LAPTOP-9FH7V114
+    environment: dev
 
     steps:
     - name: Checkout
