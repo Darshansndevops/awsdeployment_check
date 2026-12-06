@@ -1,0 +1,46 @@
+
+name: Reusable Deployment Template
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        required: true
+        type: string
+
+      aws_region:
+        description: "AWS deployment region"
+        required: true
+        type: string
+
+      application_name:
+        description: "Application name"
+        required: true
+        type: string
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: self-hosted
+
+    # Dynamically select GitHub Environment
+    environment: ${{ inputs.environment }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Deployment Details
+        run: |
+          echo "=================================="
+          echo "Application: ${{ inputs.application_name }}"
+          echo "Environment: ${{ inputs.environment }}"
+          echo "AWS Region: ${{ inputs.aws_region }}"
+          echo "=================================="
+
+      - name: Deploy Application
+        run: |
+          echo "Hello from ${{ inputs.environment }}"
+          echo "Deploying ${{ inputs.application_name }}"
+          echo "Deployment completed successfully!"
