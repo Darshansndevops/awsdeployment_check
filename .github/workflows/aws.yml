@@ -46,7 +46,7 @@ permissions:
 jobs:
   deploy:
     name: Deploy
-    runs-on: LAPTOP-9FH7V114
+    runs-on: self-hosted
     environment: dev
 
     steps:
